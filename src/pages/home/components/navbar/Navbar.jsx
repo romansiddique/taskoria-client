@@ -76,7 +76,7 @@ const Navbar = () => {
                 role="button"
                 className="btn btn-ghost btn-circle avatar"
               >
-                <div className="w-6 md:m-10 rounded-full">
+                <div className="w-6 md:w-10 rounded-full">
                   <img
                     alt="user photo"
                     src={user?.photoURL}
