@@ -22,7 +22,7 @@ const Banner = () => {
 
         {/* Banner 1 */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-x-10 px-5 md:px-10 lg:px-20 rounded-sm h-[50vh] md:h-[60vh] lg:h-[70vh] text-black">
-          <div className="flex-1 text-center md:text-left space-y-4">
+          <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Complete Tasks <br /> <span className='text-[#347f77]'>Earn Instantly</span></h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Join thousands of micro-task workers and start earning today with simple tasks that fit your schedule.</p>
             <PrimaryButton className="rounded-full bg-[#144d48]">Explore Tasks</PrimaryButton>
@@ -38,7 +38,7 @@ const Banner = () => {
 
         {/* Banner 2 */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-x-10 px-5 md:px-10 lg:px-20 rounded-sm h-full text-black">
-          <div className="flex-1 text-center md:text-left space-y-4">
+          <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Need Tasks Done <br /> <span className='text-[#347f77]'>Quickly?</span> </h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Post your micro-tasks and get them completed efficiently by skilled workers worldwide.</p>
             <PrimaryButton className="rounded-full">Post a Task</PrimaryButton>
@@ -54,7 +54,7 @@ const Banner = () => {
 
         {/* Banner 3 */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-x-10 px-5 md:px-10 lg:px-20 rounded-sm h-full text-black">
-          <div className="flex-1 text-center md:text-left space-y-4">
+          <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Monetize Your <br /> <span className='text-[#347f77]'>Free Time</span> </h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Earn rewards by completing simple online tasks anytime, anywhere.</p>
             <PrimaryButton className="rounded-full">Earn Rewards</PrimaryButton>

@@ -3,6 +3,8 @@ import { Link } from "react-router";
 import taskoriaLogo from '../../../../assets/taskoria-log.png'
 import PrimaryButton from "../../../../component/PrimaryButton";
 
+import { RiCoinFill } from "react-icons/ri";
+
 const Navbar = () => {
   return (
     <div>
@@ -14,9 +16,14 @@ const Navbar = () => {
           <h1 className="text-sm md:text-xl font-bold text-[#347f77] hidden md:block">Taskoria</h1>
         </div>  
         <div className="flex items-center gap-3">
-          <div>
-            <Link className="mr-3 text-sm md:text-base font-bold hover:border-b-2 border-[#347f77]">Log in</Link>
-            <Link className="text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] mr-3">Register</Link>
+          <div className="flex gap-2  md:mr-3">
+            <RiCoinFill className="text-2xl text-[#f6ca08]" />
+            <p className="font-bold text-lg md:text-xl">10</p>
+          </div>
+          <div className="mr-2 md:mr-3 text-sm md:text-base font-bold">
+            <span className="hover:border-b-2 border-[#347f77]"><Link>Log in </Link></span>
+            /
+            <span className="hover:border-b-2 border-[#347f77]"><Link> Register</Link></span>
             </div>
           {/* <div className="dropdown dropdown-end">
             <div
