@@ -2,8 +2,14 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { Link } from "react-router";
+import useAuth from "../../hooks/auth/useAuth";
+import toast from "react-hot-toast";
 
 const Register = () => {
+
+
+  const {createUser, updateUser, setUser} = useAuth()
+
   const {
     register,
     reset,
@@ -14,11 +20,32 @@ const Register = () => {
   const [emailFocus, setEmailFocus] = useState(false);
   const [passwordFocus, setPasswordFocus] = useState(false);
 
-  const onSubmit = (data) => {
+
+  const onSubmit = async(data) => {
     console.log(data);
+    try {
+      const result = await createUser(data.email, data.password)
+      if (result.user) {
+        console.log('user created successfully', result);
 
-
-    reset()
+        // update user
+        try {
+          await updateUser({
+            displayName: data.name,
+            photoURL: data.photoURL
+          })
+          setUser({...result.user, displayName: data.name,
+            photoURL: data.photoURL})
+        }catch(updateError) {
+          toast.error("profile update failed", updateError.message)
+        }
+        
+        toast.success('Registration Success')
+        reset()
+      }
+    } catch (error) {
+      toast.error('Registration Failed', error.message)
+    }
   };
 
   return (
