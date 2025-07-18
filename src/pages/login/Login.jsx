@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import useAuth from "../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
 
 const Login = () => {
   const { logIn, googleSignIn } = useAuth(); // using logIn
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate()
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -18,6 +19,7 @@ const Login = () => {
       await logIn(email, password);
       toast.success("Login successful!");
       form.reset();
+      navigate('/dashboard')
     } catch (error) {
       console.error(error);
       toast.error(error.message);
@@ -28,6 +30,7 @@ const Login = () => {
     try {
       await googleSignIn();
       toast.success("Logged in with Google!");
+      navigate('/dashboard')
     } catch (error) {
       console.error(error);
       toast.error(error.message);

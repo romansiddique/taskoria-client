@@ -3,6 +3,7 @@ import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/home/home";
 import Register from "../pages/register/Register";
 import Login from "../pages/login/Login";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 export const router = createBrowserRouter([
   {
@@ -22,5 +23,9 @@ export const router = createBrowserRouter([
         Component: Login
       }
     ]
+  },
+  {
+    path: "/dashboard",
+    Component:DashboardLayout
   }
 ])

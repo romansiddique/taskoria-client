@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import useAuth from "../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
 
 const Register = () => {
-
-
   const {createUser, updateUser, setUser, googleSignIn} = useAuth()
+  const navigate = useNavigate()
+
 
   const {
     register,
@@ -42,6 +42,7 @@ const Register = () => {
         
         toast.success('Registration Success')
         reset()
+        navigate('/dashboard')
       }
     } catch (error) {
       toast.error('Registration Failed', error.message)
@@ -53,6 +54,7 @@ const Register = () => {
     try {
       await googleSignIn();
       toast.success("Logged in with Google!");
+      navigate('/dashboard')
     } catch (error) {
       console.error(error);
       toast.error(error.message);
