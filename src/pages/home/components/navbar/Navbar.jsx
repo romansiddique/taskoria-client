@@ -1,25 +1,47 @@
-import React from "react";
-import { Link } from "react-router";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import taskoriaLogo from "../../../../assets/taskoria-log.png";
 import PrimaryButton from "../../../../component/PrimaryButton";
 
 import { RiCoinFill } from "react-icons/ri";
 import useAuth from "../../../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
+import axios from "axios";
 
 const Navbar = () => {
   const { user, logOut } = useAuth();
+  const [coins, setCoins] = useState(0)
+  const [role, setRole] = useState('')
+  const navigate = useNavigate()
   // console.log("i am from navbar", user.displayName);
 
   const handleLogout = async() => {
     try {
       await logOut();
       toast.success('log out successful')
+      navigate('/')
     }
     catch(logOutError) {
       toast.error('log out failed', logOutError.message)
     }
   }
+
+  // get coin data
+  useEffect(() => {
+    const fetchCoins = async () => {
+      if (user?.email) {
+        try {
+          const res = await axios.get(`${import.meta.env.VITE_SERVER_URL}/coins/user/${user.email}`)
+          setCoins(res.data.coin)
+          setRole(res.data.role)
+        } catch (error) {
+          console.log('failed to fetch user coins', error);
+        }
+      }
+    }
+
+    fetchCoins()
+  }, [user?.email])
 
   return (
     <div>
@@ -44,7 +66,7 @@ const Navbar = () => {
           {user && (
             <div className="flex gap-1  md:mr-3">
               <RiCoinFill className="text-2xl text-[#f6ca08]" />
-              <p className="font-bold text-lg md:text-xl">10</p>
+              <p className="font-bold text-lg md:text-xl">{ coins}</p>
             </div>
           )}
 
@@ -85,10 +107,11 @@ const Navbar = () => {
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-2 p-2 shadow"
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box md:w-2xs z-1 mt-2 p-2 shadow"
               >
                 <div className="flex flex-col justify-center items-center">
                   <li className="text-sm font-semibold">{user?.displayName}</li>
+                  <li className="text-sm font-semibold">Role : {role}</li>
                   <li className="text-sm font-semibold text-gray-400 mb-2">
                     {user.email}
                   </li>
@@ -108,11 +131,13 @@ const Navbar = () => {
           )}
         </div>
 
-        <div>
+        <a href="https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-romansiddique">
+          <div>
           <PrimaryButton className="rounded-full">
             Join as developer
           </PrimaryButton>
         </div>
+        </a>
       </div>
     </div>
   );
