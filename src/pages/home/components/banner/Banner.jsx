@@ -39,7 +39,7 @@ const Banner = () => {
         {/* Banner 2 */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-x-10 px-5 md:px-10 lg:px-20 rounded-sm h-full text-black">
           <div className="flex-1 text-center md:text-left space-y-5">
-            <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Need Tasks Done <br /> <span className='text-[#347f77]'>Quickly?</span> </h1>
+            <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Get Tasks Done <br /> <span className='text-[#347f77]'>Quickly?</span> </h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Post your micro-tasks and get them completed efficiently by skilled workers worldwide.</p>
             <PrimaryButton className="rounded-full">Post a Task</PrimaryButton>
           </div>

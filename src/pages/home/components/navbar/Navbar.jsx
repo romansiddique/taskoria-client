@@ -10,10 +10,13 @@ const Navbar = () => {
     <div>
       <div className="navbar bg-base-100 ">
         <div className="flex flex-1 items-center gap-1">
-          <a>
+          <Link to={'/'}>
             <img className="w-8 md:w-10 lg:w-12 rounded-full" src={taskoriaLogo} alt="" />
-          </a>
-          <h1 className="text-sm md:text-xl font-bold text-[#347f77] hidden md:block">Taskoria</h1>
+          </Link>
+          <Link to={'/'}>
+            <h1 className="text-sm md:text-xl font-bold text-[#347f77] hidden md:block">Taskoria</h1>
+          </Link>
+          
         </div>  
         <div className="flex items-center gap-3">
           <div className="flex gap-2  md:mr-3">
@@ -21,9 +24,9 @@ const Navbar = () => {
             <p className="font-bold text-lg md:text-xl">10</p>
           </div>
           <div className="mr-2 md:mr-3 text-sm md:text-base font-bold">
-            <span className="hover:border-b-2 border-[#347f77]"><Link>Log in </Link></span>
+            <span className="hover:border-b-2 border-[#347f77]"><Link to={'/login'}>Log in </Link></span>
             /
-            <span className="hover:border-b-2 border-[#347f77]"><Link> Register</Link></span>
+            <span className="hover:border-b-2 border-[#347f77]"><Link to={'/register'}> Register</Link></span>
             </div>
           {/* <div className="dropdown dropdown-end">
             <div
