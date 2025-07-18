@@ -5,10 +5,22 @@ import PrimaryButton from "../../../../component/PrimaryButton";
 
 import { RiCoinFill } from "react-icons/ri";
 import useAuth from "../../../../hooks/auth/useAuth";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
-  const { user } = useAuth();
-  console.log("i am from navbar", user.displayName);
+  const { user, logOut } = useAuth();
+  // console.log("i am from navbar", user.displayName);
+
+  const handleLogout = async() => {
+    try {
+      await logOut();
+      toast.success('log out successful')
+    }
+    catch(logOutError) {
+      toast.error('log out failed', logOutError.message)
+    }
+  }
+
   return (
     <div>
       <div className="navbar bg-base-100 ">
@@ -30,7 +42,7 @@ const Navbar = () => {
 
           {/* available coin */}
           {user && (
-            <div className="flex gap-2  md:mr-3">
+            <div className="flex gap-1  md:mr-3">
               <RiCoinFill className="text-2xl text-[#f6ca08]" />
               <p className="font-bold text-lg md:text-xl">10</p>
             </div>
@@ -51,8 +63,8 @@ const Navbar = () => {
 
           {/* show dashboard  */}
           {user && (
-            <div className="mr-2 md:mr-3 text-sm md:text-base font-bold">
-              <span className="hover:border-b-2 border-[#347f77]">
+            <div className="mr-1 md:mr-2 font-bold">
+              <span className="hover:border-b-2 border-[#347f77] text-sm md:text-base">
                 <Link to={"/dashboard"}>Dashboard </Link>
               </span>
             </div>
@@ -64,19 +76,19 @@ const Navbar = () => {
                 role="button"
                 className="btn btn-ghost btn-circle avatar"
               >
-                <div className="w-10 rounded-full">
+                <div className="w-6 md:m-10 rounded-full">
                   <img
-                    alt="Tailwind CSS Navbar component"
-                    src={user.photoURL}
+                    alt="user photo"
+                    src={user?.photoURL}
                   />
                 </div>
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 p-2 shadow"
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-2 p-2 shadow"
               >
                 <div className="flex flex-col justify-center items-center">
-                  <li className="text-sm font-semibold">{user.displayName}</li>
+                  <li className="text-sm font-semibold">{user?.displayName}</li>
                   <li className="text-sm font-semibold text-gray-400 mb-2">
                     {user.email}
                   </li>
@@ -87,9 +99,9 @@ const Navbar = () => {
                   </a>
                 </li>
                 <li>
-                  <a className="text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] my-1">
+                  <button onClick={handleLogout} className="text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] my-1">
                     Logout
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>

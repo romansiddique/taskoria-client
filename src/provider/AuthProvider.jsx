@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContex } from '../contex/AuthContex';
 import {auth} from '../../firebase.config'
-import { createUserWithEmailAndPassword, onAuthStateChanged, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from 'firebase/auth';
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -27,7 +27,12 @@ const AuthProvider = ({ children }) => {
     return () => {
       unSubscribe()
     }
-  },[])
+  }, [])
+  
+  // log out user
+  const logOut = () => {
+    return signOut(auth)
+  }
 
   const authInfo = {
     createUser,
@@ -35,7 +40,7 @@ const AuthProvider = ({ children }) => {
     loading,
     updateUser,
     setUser,
-    
+    logOut
   }
 
   return <AuthContex value={authInfo}>
