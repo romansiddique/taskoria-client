@@ -9,12 +9,11 @@ const DashboardLayout = () => {
     <div className="min-h-screen flex flex-col">
       <DashboardNavbar />
 
-      <div className="flex flex-1 overflow-y-scroll mb-3">
-        {/* Sidebar */}
+      <div className="flex flex-1 overflow-hidden">
         <DashboardDrawer />
 
         {/* Main content */}
-        <div className="flex-1 p-4 overflow-y-auto bg-[#ecf3f2] rounded-lg">
+        <div className="flex-1 p-4 overflow-y-auto bg-[#ecf3f2] rounded-lg h-[calc(100vh-64px)]">
           <DashboardBody />
         </div>
       </div>

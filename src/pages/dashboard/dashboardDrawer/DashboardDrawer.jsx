@@ -50,7 +50,7 @@ const DashboardDrawer = () => {
       </Link>
     </li>
 
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+    {/* <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
       <Link className="flex items-center gap-2 p-2 w-full">
         <MdPayment /> Payment History
       </Link>
@@ -66,7 +66,7 @@ const DashboardDrawer = () => {
       <Link className="flex items-center gap-2 p-2 w-full">
         <FaTasks /> Manage Task
       </Link>
-    </li>
+    </li> */}
   </>;
 
   return (
@@ -89,7 +89,7 @@ const DashboardDrawer = () => {
           </div>
           <div className="drawer-side z-40">
             <label htmlFor="my-drawer" className="drawer-overlay"></label>
-            <ul className="menu bg-base-200 text-base-content w-64 p-4 space-y-2">
+            <ul className="menu bg-[#ecf3f2] text-base-content w-64 p-4 space-y-2">
               {links}
             </ul>
           </div>
