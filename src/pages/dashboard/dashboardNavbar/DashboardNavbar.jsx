@@ -1,9 +1,80 @@
-import React from 'react';
+import React from "react";
+import { RiCoinFill } from "react-icons/ri";
+import { FiBell } from "react-icons/fi";
+import taskoriaLogo from "../../../assets/taskoria-log.png";
 
 const DashboardNavbar = () => {
+  const userName = "John Doe";
+  const userRole = "worker"; // static role
+  const coin = 10; // static coin
+  
+
   return (
-    <div>
-      dashboard navbar
+    <div className="navbar bg-base-100 px-2 shadow-sm mb-3">
+      {/* Logo */}
+      <div className="flex items-center flex-1">
+        <img
+          className="w-10 md:w-12 rounded-full"
+          src={taskoriaLogo}
+          alt="Taskoria Logo"
+        />
+        <h1 className="text-xl font-bold text-[#144d48] hidden md:block">Taskoria</h1>
+      </div>
+
+      {/* Center content */}
+      <div className="flex flex-col items-end mr-3 md:mr-5">
+        
+        <div className="flex items-center gap-2">
+        <span className="text-sm md:text-base font-bold">Available Coin :</span>
+          <span className="font-bold text-sm md:text-base">{coin}</span>
+        </div>
+        
+        <div className="flex gap-2 mt-2 text-sm md:text-base font-bold">
+          <h1>{userRole}</h1>
+          <div className="border-r border-2 border-[#144d48] text-sm"></div>
+          <h1>{ userName}</h1>
+        </div>
+      </div>
+
+      {/* img */}
+      <div className="dropdown dropdown-end mr-1 md:mr-3">
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn btn-ghost btn-circle avatar"
+            >
+              <div className="w-8 md:w-10 rounded-full">
+                <img
+                  alt="Tailwind CSS Navbar component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                />
+              </div>
+            </div>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              <li>
+                <a className="justify-between text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] my-1">
+                    Profile
+                  </a>
+              </li>
+              <li>
+                <button className="text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] my-1">
+                    Logout
+                  </button>
+              </li>
+            </ul>
+          </div>
+      {/* Notification */}
+      <div className="flex items-center">
+        <div className="relative">
+          <FiBell className="text-2xl lg:text-3xl" />
+          <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
+            3
+          </span>
+        </div>
+      </div>
     </div>
   );
 };

@@ -2,7 +2,7 @@ import React from 'react';
 
 const DashboardBody = () => {
   return (
-    <div>
+    <div className='border'>
       dashboard body
     </div>
   );

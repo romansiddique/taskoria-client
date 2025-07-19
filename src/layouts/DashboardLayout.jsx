@@ -6,13 +6,20 @@ import Footer from '../pages/home/components/footer/Footer';
 
 const DashboardLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <DashboardNavbar />
-      <div className='grid grid-cols-4'>
+
+      <div className="flex flex-1 overflow-y-scroll">
+        {/* Sidebar */}
         <DashboardDrawer />
-        <DashboardBody className='col-span-3'/>
+
+        {/* Main content */}
+        <div className="flex-1 p-4 overflow-y-auto">
+          <DashboardBody />
+        </div>
       </div>
-      <Footer/>
+
+      <Footer />
     </div>
   );
 };
