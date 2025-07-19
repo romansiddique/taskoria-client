@@ -50,7 +50,7 @@ const DashboardDrawer = () => {
       </Link>
     </li>
 
-    {/* <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
       <Link className="flex items-center gap-2 p-2 w-full">
         <MdPayment /> Payment History
       </Link>
@@ -66,7 +66,7 @@ const DashboardDrawer = () => {
       <Link className="flex items-center gap-2 p-2 w-full">
         <FaTasks /> Manage Task
       </Link>
-    </li> */}
+    </li>
   </>;
 
   return (

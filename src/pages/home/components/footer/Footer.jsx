@@ -5,7 +5,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { AiOutlineCopyrightCircle } from "react-icons/ai";
 const Footer = () => {
   return (
-    <div className="bg-[#e8f4ef] mt-3">
+    <div className="bg-[#e3f4f4df] mt-3">
       <footer className="footer sm:footer-horizontal text-base-content px-10 pt-10 pb-3">
         <aside>
           <img

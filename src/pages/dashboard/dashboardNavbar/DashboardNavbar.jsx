@@ -2,12 +2,26 @@ import React from "react";
 import { RiCoinFill } from "react-icons/ri";
 import { FiBell } from "react-icons/fi";
 import taskoriaLogo from "../../../assets/taskoria-log.png";
+import useFetchCoinsAndRole from "../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
+import useAuth from "../../../hooks/auth/useAuth";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router";
 
 const DashboardNavbar = () => {
-  const userName = "John Doe";
-  const userRole = "worker"; // static role
-  const coin = 10; // static coin
-  
+  const {coins, role} = useFetchCoinsAndRole()
+  const {user, logOut} = useAuth()
+  const navigate = useNavigate()
+
+    const handleLogout = async() => {
+    try {
+      await logOut();
+      toast.success('log out successful')
+      navigate('/')
+    }
+    catch(logOutError) {
+      toast.error('log out failed', logOutError.message)
+    }
+  }
 
   return (
     <div className="navbar bg-base-100 px-2 shadow-sm mb-3">
@@ -26,13 +40,13 @@ const DashboardNavbar = () => {
         
         <div className="flex items-center gap-2">
         <span className="text-sm md:text-base font-bold">Available Coin :</span>
-          <span className="font-bold text-sm md:text-base">{coin}</span>
+          <span className="font-bold text-sm md:text-base">{coins}</span>
         </div>
         
         <div className="flex gap-2 mt-2 text-sm md:text-base font-bold">
-          <h1>{userRole}</h1>
+          <h1>{role}</h1>
           <div className="border-r border-2 border-[#144d48] text-sm"></div>
-          <h1>{ userName}</h1>
+          <h1>{ user?.displayName }</h1>
         </div>
       </div>
 
@@ -46,7 +60,7 @@ const DashboardNavbar = () => {
               <div className="w-8 md:w-10 rounded-full">
                 <img
                   alt="Tailwind CSS Navbar component"
-                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                  src={user?.photoURL}
                 />
               </div>
             </div>
@@ -60,7 +74,7 @@ const DashboardNavbar = () => {
                   </a>
               </li>
               <li>
-                <button className="text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] my-1">
+                <button onClick={handleLogout} className="text-sm md:text-base font-bold hover:border-b-2 border-[#347f77] my-1">
                     Logout
                   </button>
               </li>
