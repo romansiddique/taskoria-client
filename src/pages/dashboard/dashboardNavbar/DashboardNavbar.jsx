@@ -5,7 +5,7 @@ import taskoriaLogo from "../../../assets/taskoria-log.png";
 import useFetchCoinsAndRole from "../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
 import useAuth from "../../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const DashboardNavbar = () => {
   const {coins, role} = useFetchCoinsAndRole()
@@ -27,12 +27,13 @@ const DashboardNavbar = () => {
     <div className="navbar bg-base-100 px-2 shadow-sm mb-3">
       {/* Logo */}
       <div className="flex items-center flex-1">
+        <Link to={'/'}>
         <img
           className="w-10 md:w-12 rounded-full"
           src={taskoriaLogo}
           alt="Taskoria Logo"
-        />
-        <h1 className="text-xl font-bold text-[#144d48] hidden md:block">Taskoria</h1>
+        /></Link>
+        <Link to={'/'}><h1 className="text-xl font-bold text-[#144d48] hidden md:block">Taskoria</h1></Link>
       </div>
 
       {/* Center content */}

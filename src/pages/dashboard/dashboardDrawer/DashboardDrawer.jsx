@@ -1,71 +1,93 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { NavLink } from 'react-router';
 import { AiFillHome, AiOutlineUnorderedList, AiOutlinePlusCircle } from 'react-icons/ai';
 import { FaTasks, FaRegMoneyBillAlt, FaHistory, FaUsersCog, FaCoins } from 'react-icons/fa';
 import { MdPayment } from 'react-icons/md';
 import { RiFileList2Line } from 'react-icons/ri';
+import { TiThMenu } from "react-icons/ti";
+import './dashboardDrawerStyle.css'
 
 const DashboardDrawer = () => {
 
-  const links = <>
+  const handleDrawerClose = () => {
+    document.getElementById('my-drawer').checked = false
+  }
+
+    const links = <>
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+        <NavLink
+          to="/dashboard"
+          end
+          onClick={handleDrawerClose}
+          className="flex items-center gap-2 p-2 w-full">
         <AiFillHome /> Home
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+        <NavLink
+          to="/dashboard/task-list"
+          onClick={handleDrawerClose}
+          className="flex items-center gap-2 p-2 w-full">
         <AiOutlineUnorderedList /> Task List
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+        <NavLink
+          to="/dashboard/my-submission"
+          onClick={handleDrawerClose}
+          className="flex items-center gap-2 p-2 w-full">
         <RiFileList2Line /> My Submission
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+        <NavLink
+          to="/dashboard/withdrawals"
+          onClick={handleDrawerClose}
+          className="flex items-center gap-2 p-2 w-full">
         <FaRegMoneyBillAlt /> Withdrawals
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+        <NavLink
+          to="/dashboard/add-new-task"
+          onClick={handleDrawerClose}
+          className="flex items-center gap-2 p-2 w-full">
         <AiOutlinePlusCircle /> Add New Task
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+      <NavLink to="/dashboard/my-tasks" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaTasks /> My Tasks
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+      <NavLink to="/dashboard/purchaseCoin" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaCoins /> Purchase Coin
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+      <NavLink to="/dashboard/payment-history" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <MdPayment /> Payment History
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+      <NavLink to="/dashboard/manage-users" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaUsersCog /> Manage Users
-      </Link>
+      </NavLink>
     </li>
 
     <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
-      <Link className="flex items-center gap-2 p-2 w-full">
+      <NavLink to="/dashboard/manage-task" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaTasks /> Manage Task
-      </Link>
+      </NavLink>
     </li>
   </>;
 
@@ -84,7 +106,7 @@ const DashboardDrawer = () => {
           <input id="my-drawer" type="checkbox" className="drawer-toggle" />
           <div className="drawer-content">
             <label htmlFor="my-drawer" className="btn bg-[#347f77] text-white border-none m-2">
-              Open Menu
+              <TiThMenu />
             </label>
           </div>
           <div className="drawer-side z-40">

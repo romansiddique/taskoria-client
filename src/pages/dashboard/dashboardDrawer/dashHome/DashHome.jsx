@@ -1,11 +1,11 @@
 import React from 'react';
 
-const DashboardBody = () => {
+const DashHome = () => {
   return (
     <div>
-      
+      dash home
     </div>
   );
 };
 
-export default DashboardBody;
+export default DashHome;
