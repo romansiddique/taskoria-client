@@ -10,10 +10,12 @@ const DashboardLayout = () => {
   return (
     <div className="min-h-screen">
       <Suspense fallback={<h1>i am loading</h1>}>
-        <DashboardNavbar coins = {coins} role = {role}></DashboardNavbar>
+        <DashboardNavbar coins={coins} role={role}></DashboardNavbar>
       </Suspense>
-      <DashboardDrawer />
-      <div className="flex flex-1 overflow-hidden">
+      <div className="md:flex flex-1 overflow-hidden">
+        <Suspense fallback={<h1>i am loading</h1>}>
+            <DashboardDrawer role={ role} />
+        </Suspense>
         {/* Main content */}
         <div className="flex-1 p-4 overflow-y-auto bg-[#ecf3f2] rounded-lg h-[calc(100vh - 64px)]  md:mr-2">
           <Outlet></Outlet>

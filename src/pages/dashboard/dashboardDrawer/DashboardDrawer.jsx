@@ -1,13 +1,14 @@
 import React from 'react';
 import { NavLink } from 'react-router';
 import { AiFillHome, AiOutlineUnorderedList, AiOutlinePlusCircle } from 'react-icons/ai';
-import { FaTasks, FaRegMoneyBillAlt, FaHistory, FaUsersCog, FaCoins } from 'react-icons/fa';
+import { FaTasks, FaRegMoneyBillAlt, FaUsersCog, FaCoins } from 'react-icons/fa';
 import { MdPayment } from 'react-icons/md';
 import { RiFileList2Line } from 'react-icons/ri';
 import { TiThMenu } from "react-icons/ti";
 import './dashboardDrawerStyle.css'
 
-const DashboardDrawer = () => {
+const DashboardDrawer = ({ role }) => {
+  console.log('i am fro dashboard drawer', typeof(role));
 
   const handleDrawerClose = () => {
     document.getElementById('my-drawer').checked = false
@@ -82,19 +83,25 @@ const DashboardDrawer = () => {
       <NavLink to="/dashboard/manage-users" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaUsersCog /> Manage Users
       </NavLink>
-    </li>
-
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+      </li>
+      
+      {
+        role === "admin" && (
+              <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
       <NavLink to="/dashboard/manage-task" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaTasks /> Manage Task
       </NavLink>
     </li>
+        )
+      }
+
+  
   </>;
 
   return (
     <>
       {/* Sidebar for medium and larger devices */}
-      <div className="hidden md:block w-64 bg-[#ecf3f2] min-h-full p-2 rounded-lg">
+      <div className="hidden md:block w-64 bg-[#ecf3f2] min-h-full p-2 mr-2 rounded-lg">
         <ul className="menu text-base-content space-y-2">
           {links}
         </ul>
