@@ -1,14 +1,12 @@
 import React from "react";
-import { RiCoinFill } from "react-icons/ri";
 import { FiBell } from "react-icons/fi";
 import taskoriaLogo from "../../../assets/taskoria-log.png";
-import useFetchCoinsAndRole from "../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
+// import useFetchCoinsAndRole from "../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
 import useAuth from "../../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";
 
-const DashboardNavbar = () => {
-  const {coins, role} = useFetchCoinsAndRole()
+const DashboardNavbar = ({coins, role}) => {
   const {user, logOut} = useAuth()
   const navigate = useNavigate()
 

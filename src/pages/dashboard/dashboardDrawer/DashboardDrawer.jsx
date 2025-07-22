@@ -94,7 +94,7 @@ const DashboardDrawer = () => {
   return (
     <>
       {/* Sidebar for medium and larger devices */}
-      <div className="hidden md:block w-64 bg-[#ecf3f2] min-h-full p-4 mr-3 rounded-lg">
+      <div className="hidden md:block w-64 bg-[#ecf3f2] min-h-full p-2 rounded-lg">
         <ul className="menu text-base-content space-y-2">
           {links}
         </ul>
