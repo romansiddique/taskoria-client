@@ -21,6 +21,7 @@ const DashAddNewTasks = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
   
@@ -53,6 +54,7 @@ const DashAddNewTasks = () => {
         );
         if (response.data.insertedId) {
           toast.success("Task added successfully");
+          reset()
         } else {
           toast.error("Failed to add task");
         }
