@@ -25,25 +25,28 @@ const DashboardDrawer = ({ role }) => {
       </NavLink>
     </li>
 
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+      {
+        role === "worker" && (
+          <>
+              <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
         <NavLink
           to="/dashboard/task-list"
           onClick={handleDrawerClose}
           className="flex items-center gap-2 p-2 w-full">
         <AiOutlineUnorderedList /> Task List
       </NavLink>
-    </li>
-
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+            </li>
+            
+            <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
         <NavLink
           to="/dashboard/my-submission"
           onClick={handleDrawerClose}
           className="flex items-center gap-2 p-2 w-full">
         <RiFileList2Line /> My Submission
       </NavLink>
-    </li>
-
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+            </li>
+            
+            <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
         <NavLink
           to="/dashboard/withdrawals"
           onClick={handleDrawerClose}
@@ -51,8 +54,14 @@ const DashboardDrawer = ({ role }) => {
         <FaRegMoneyBillAlt /> Withdrawals
       </NavLink>
     </li>
+          </>
+        )
+      }
 
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+      {
+        role === "buyer" && (
+          <>
+            <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
         <NavLink
           to="/dashboard/add-new-task"
           onClick={handleDrawerClose}
@@ -78,20 +87,28 @@ const DashboardDrawer = ({ role }) => {
         <MdPayment /> Payment History
       </NavLink>
     </li>
+          </>
+        )
+    }
 
-    <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+    
+
+    
+      
+      {
+        role === "admin" && (
+          <>
+          <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
       <NavLink to="/dashboard/manage-users" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaUsersCog /> Manage Users
       </NavLink>
       </li>
-      
-      {
-        role === "admin" && (
-              <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
+            <li className="hover:bg-[#347f77] hover:text-white rounded-md transition-all font-semibold text-sm md:text-base">
       <NavLink to="/dashboard/manage-task" onClick={handleDrawerClose} className="flex items-center gap-2 p-2 w-full">
         <FaTasks /> Manage Task
       </NavLink>
     </li>
+          </>
         )
       }
 

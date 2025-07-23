@@ -17,7 +17,7 @@ const DashboardLayout = () => {
             <DashboardDrawer role={ role} />
         </Suspense>
         {/* Main content */}
-        <div className="flex-1 p-4 overflow-y-auto bg-[#ecf3f2] rounded-lg h-[calc(100vh - 64px)]  md:mr-2">
+        <div className="flex-1 p-4 overflow-y-auto rounded-lg bg-[#ecf3f2]  h-[calc(100vh - 64px)]  md:mr-2">
           <Outlet></Outlet>
         </div>
       </div>

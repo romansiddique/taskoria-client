@@ -37,10 +37,15 @@ const DashboardNavbar = ({coins, role}) => {
       {/* Center content */}
       <div className="flex flex-col items-end mr-3 md:mr-5">
         
-        <div className="flex items-center gap-2">
+        {
+          role !==  "admin" &&(
+            <div className="flex items-center gap-2">
         <span className="text-sm md:text-base font-bold">Available Coin :</span>
           <span className="font-bold text-sm md:text-base">{coins}</span>
         </div>
+          )
+        }
+        
         
         <div className="flex gap-2 mt-2 text-sm md:text-base font-bold">
           <h1>{role}</h1>
