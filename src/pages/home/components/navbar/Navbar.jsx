@@ -6,11 +6,11 @@ import PrimaryButton from "../../../../component/PrimaryButton";
 import { RiCoinFill } from "react-icons/ri";
 import useAuth from "../../../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
-import useFetchCoinsAndRole from "../../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
+import useCoins from "../../../../contex/useCoinContex";
 
 const Navbar = () => {
   const { user, logOut } = useAuth();
-  const {coins, role} = useFetchCoinsAndRole()
+  const {coins, role} = useCoins()
   const navigate = useNavigate()
   // console.log("i am from navbar", user.displayName);
 

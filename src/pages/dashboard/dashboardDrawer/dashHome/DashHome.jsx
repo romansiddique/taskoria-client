@@ -1,12 +1,12 @@
 import React from 'react';
-import useFetchCoinsAndRole from '../../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole';
 import DashHomeWorker from './DashHomeWorker';
 import DashHomeBuyer from './DashHomeBuyer';
 import DashHomeAdmin from './DashHomeAdmin';
+import useCoins from '../../../../contex/useCoinContex';
 
 const DashHome = () => {
 
-  const { role } = useFetchCoinsAndRole()
+  const { role } = useCoins()
   const returnHomeByRole = () => {
     if (role === "worker") {
       return <DashHomeWorker/>

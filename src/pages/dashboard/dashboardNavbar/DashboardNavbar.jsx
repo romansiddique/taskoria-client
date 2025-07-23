@@ -1,7 +1,6 @@
 import React from "react";
 import { FiBell } from "react-icons/fi";
 import taskoriaLogo from "../../../assets/taskoria-log.png";
-// import useFetchCoinsAndRole from "../../../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
 import useAuth from "../../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";

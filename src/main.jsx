@@ -6,12 +6,15 @@ import { RouterProvider } from "react-router";
 import { router } from "./router/Router.jsx";
 import AuthProvider from "./provider/AuthProvider.jsx";
 import { Toaster } from "react-hot-toast";
+import CoinsProvider from "./provider/CoinsProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-      <AuthProvider>
-      <RouterProvider router={router}></RouterProvider>
-      <Toaster position="top-center" reverseOrder={false}></Toaster>
-      </AuthProvider>
+    <AuthProvider>
+      <CoinsProvider>
+        <RouterProvider router={router}></RouterProvider>
+        <Toaster position="top-center" reverseOrder={false}></Toaster>
+      </CoinsProvider>
+    </AuthProvider>
   </StrictMode>
 );

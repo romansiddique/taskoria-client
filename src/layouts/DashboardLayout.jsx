@@ -3,10 +3,10 @@ import DashboardNavbar from "../pages/dashboard/dashboardNavbar/DashboardNavbar"
 import DashboardDrawer from "../pages/dashboard/dashboardDrawer/DashboardDrawer";
 import Footer from "../pages/home/components/footer/Footer";
 import { Outlet } from "react-router";
-import useFetchCoinsAndRole from "../hooks/useFetchCoinsAndRole/useFetchCoinsAndRole";
+import useCoins from "../contex/useCoinContex";
 
 const DashboardLayout = () => {
-    const {coins, role} = useFetchCoinsAndRole()
+    const {coins, role} = useCoins()
   return (
     <div className="min-h-screen">
       <Suspense fallback={<h1>i am loading</h1>}>
