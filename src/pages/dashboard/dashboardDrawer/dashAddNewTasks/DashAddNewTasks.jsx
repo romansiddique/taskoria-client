@@ -13,8 +13,10 @@ import { FaTasks, FaMoneyBillAlt, FaInfoCircle } from "react-icons/fa";
 
 import useUpdateCoins from "../../../../hooks/updateCoins/useUpdateCoins";
 import useCoins from "../../../../contex/useCoinContex";
+import useAuth from "../../../../hooks/auth/useAuth";
 
 const DashAddNewTasks = () => {
+  const {user} = useAuth()
   const { coins, setCoins } = useCoins();
   const updateCoin = useUpdateCoins()
 
@@ -31,7 +33,7 @@ const DashAddNewTasks = () => {
     try {
       const totalPayable = data.required_workers * data.payable_amount;
       data.total_payable = totalPayable;
-
+      data.buyer_email = user?.email
       // coins update start?
       if (totalPayable > coins) {
         return toast.error("Not available coin. Purchase coin");
