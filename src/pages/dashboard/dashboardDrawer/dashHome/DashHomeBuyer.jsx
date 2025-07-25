@@ -1,9 +1,12 @@
 import React from 'react';
+import BuyerStates from './buyerHome/BuyerStates';
+import BuyerTaskReview from './buyerHome/BuyerTaskReview';
 
 const DashHomeBuyer = () => {
   return (
     <div>
-      dash home buyer
+      <BuyerStates />
+      <BuyerTaskReview/>
     </div>
   );
 };
