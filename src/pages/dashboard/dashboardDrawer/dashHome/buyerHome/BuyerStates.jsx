@@ -1,9 +1,63 @@
-import React from 'react';
+import React, { useEffect, useState } from "react";
+import useAuth from "../../../../../hooks/auth/useAuth";
+import axios from "axios";
 
 const BuyerStates = () => {
+  const { user } = useAuth()
+  const [totalTask, setTotalTask] = useState(0)
+  const [pendingWorkers, setPendingWorkers]= useState(0)
+
+  // total tasks stats
+  useEffect(() => {
+    const fetchTotalTask = async () => {
+      try {
+        const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/taskoria-buyer-task-count/${user?.email}`)
+        setTotalTask(response.data.totalTasks)
+      } catch (error) {
+        console.log('error when fetch total task count', error);
+      }
+    }
+
+    const fetchPendingTask = async () => {
+      try {
+        const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/buyer-required-pending-worker-count/${user?.email}`)
+        setPendingWorkers(response.data.pendingWorkers)
+      }catch (error) {
+        console.log('error when fetch total task count', error);
+      }
+    }
+
+    fetchTotalTask()
+    fetchPendingTask()
+  },[user])
+
+
   return (
-    <div>
-      buyer states
+    <div className="mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+        {/* my total task */}
+        <div className="bg-[#b0c6c5] px-3 lg:px-5 py-4 rounded-lg">
+          <h1 className="text-xl md:text-2xl font-semibold mb-2 text-center">
+            My Total Task
+          </h1>
+          <p className="text-2xl md:text-3xl font-bold text-center">{ totalTask}</p>
+        </div>
+        {/* Total Pending Workers */}
+        <div className="bg-[#b0c6c5] px-3 py-4 rounded-lg">
+          <h1 className="text-xl md:text-2xl font-semibold mb-2 text-center">
+            Total Pending Workers
+          </h1>
+          <p className="text-2xl md:text-3xl font-bold text-center">{ pendingWorkers}</p>
+        </div>
+        {/* Total Payments */}
+        <div className="bg-[#b0c6c5] px-3 py-4 rounded-lg">
+          <h1 className="text-xl md:text-2xl font-semibold mb-2 text-center">
+          Total Payments
+          </h1>
+          <p className="text-2xl md:text-3xl font-bold text-center">1500</p>
+        </div>
+      </div>
+      <div className="border-b-2 border-dotted mt-5 border-[#abe2e1]"></div>
     </div>
   );
 };
