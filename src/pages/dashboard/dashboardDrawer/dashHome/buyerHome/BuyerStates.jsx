@@ -5,7 +5,8 @@ import axios from "axios";
 const BuyerStates = () => {
   const { user } = useAuth()
   const [totalTask, setTotalTask] = useState(0)
-  const [pendingWorkers, setPendingWorkers]= useState(0)
+  const [pendingWorkers, setPendingWorkers] = useState(0)
+  const [totalPayableAmount, setTotalPayableAmount] = useState(0)
 
   // total tasks stats
   useEffect(() => {
@@ -17,18 +18,29 @@ const BuyerStates = () => {
         console.log('error when fetch total task count', error);
       }
     }
-
+    // pending task
     const fetchPendingTask = async () => {
       try {
         const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/buyer-required-pending-worker-count/${user?.email}`)
         setPendingWorkers(response.data.pendingWorkers)
       }catch (error) {
-        console.log('error when fetch total task count', error);
+        console.log('error when fetch pending task count', error);
+      }
+    }
+
+    // total payment
+    const fetchTotalPayment = async () => {
+      try {
+        const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/buyer-total-payable-amount/${user?.email}`)
+        setTotalPayableAmount(response.data.totalPayment)
+      } catch (error) {
+        console.log('error when fetch buyer total payment', error);
       }
     }
 
     fetchTotalTask()
     fetchPendingTask()
+    fetchTotalPayment()
   },[user])
 
 
@@ -54,7 +66,7 @@ const BuyerStates = () => {
           <h1 className="text-xl md:text-2xl font-semibold mb-2 text-center">
           Total Payments
           </h1>
-          <p className="text-2xl md:text-3xl font-bold text-center">1500</p>
+          <p className="text-2xl md:text-3xl font-bold text-center">{ totalPayableAmount}</p>
         </div>
       </div>
       <div className="border-b-2 border-dotted mt-5 border-[#abe2e1]"></div>
