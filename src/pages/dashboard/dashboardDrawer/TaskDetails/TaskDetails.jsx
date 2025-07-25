@@ -3,9 +3,11 @@ import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useParams } from 'react-router';
 import Loader from '../../../../component/Loader';
+import useAuth from '../../../../hooks/auth/useAuth';
 
 const TaskDetails = () => {
   const { id } = useParams();
+  const {user}= useAuth()
   const [task, setTask] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submissionDetails, setSubmissionDetails] = useState("");
@@ -25,12 +27,35 @@ const TaskDetails = () => {
     fetchTaskDetails();
   }, [id]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
-    console.log("Submission Details:", submissionDetails);
-    // TODO: send submission data to server here
+    // console.log("Submission Details:", submissionDetails);
     
+    // TODO: send submission data to server here
+    const submissionData = {
+    task_id: task._id,
+    task_title: task.task_title,
+    payable_amount: task.payable_amount,
+    worker_email: user?.email, 
+    submission_details: submissionDetails,
+    worker_name: user?.displayName,
+    Buyer_name: task.buyer_name,
+    Buyer_email: task.buyer_email,
+    current_date: new Date().toLocaleDateString(),
+    status: "pending",
+    };
+    console.log(submissionData);
+
+    try {
+    await axios.post(`${import.meta.env.VITE_SERVER_URL}/submit-work`, submissionData);
+    toast.success("Task submitted successfully");
+    setSubmissionDetails("");
+    document.getElementById("submission_modal").close(); 
+  } catch (error) {
+    console.log("Error submitting task", error);
+    toast.error("Failed to submit task");
   }
+};
 
   if (loading) {
     return <Loader />;
