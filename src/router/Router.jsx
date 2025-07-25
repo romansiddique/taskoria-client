@@ -14,6 +14,7 @@ import DashPurchaseCoin from "../pages/dashboard/dashboardDrawer/dashPurchaseCoi
 import DashPaymentHistory from "../pages/dashboard/dashboardDrawer/dashPaymentHistory/DashPaymentHistory";
 import DashManageUsers from "../pages/dashboard/dashboardDrawer/dashManageUsers/DashManageUsers";
 import DashManageTask from "../pages/dashboard/dashboardDrawer/dashManageTask/DashManageTask";
+import dashTaskDetails from "../pages/dashboard/dashboardDrawer/dashTaskDetails/dashTaskDetails";
 
 export const router = createBrowserRouter([
   {
@@ -77,6 +78,10 @@ export const router = createBrowserRouter([
     {
       path: 'manage-task',
       Component: DashManageTask
+    },
+    {
+      path: 'task-details/:id',
+      Component: dashTaskDetails
     }
   ]
 }

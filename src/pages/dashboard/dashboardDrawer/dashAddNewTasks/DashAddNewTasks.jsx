@@ -34,6 +34,7 @@ const DashAddNewTasks = () => {
       const totalPayable = data.required_workers * data.payable_amount;
       data.total_payable = totalPayable;
       data.buyer_email = user?.email
+      data.buyer_name = user?.displayName
       // coins update start?
       if (totalPayable > coins) {
         return toast.error("Not available coin. Purchase coin");
