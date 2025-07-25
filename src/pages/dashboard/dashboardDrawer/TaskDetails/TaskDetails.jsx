@@ -8,6 +8,7 @@ const TaskDetails = () => {
   const { id } = useParams();
   const [task, setTask] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [submissionDetails, setSubmissionDetails] = useState("");
 
   useEffect(() => {
     const fetchTaskDetails = async () => {
@@ -23,6 +24,13 @@ const TaskDetails = () => {
     };
     fetchTaskDetails();
   }, [id]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Submission Details:", submissionDetails);
+    // TODO: send submission data to server here
+    
+  }
 
   if (loading) {
     return <Loader />;
@@ -71,11 +79,47 @@ const TaskDetails = () => {
           {/* Complete Button */}
           <button
             className="btn mt-2 bg-gradient-to-r from-[#347f77] to-[#144d48] text-white px-4 py-2 rounded-md w-full hover:opacity-90 transition cursor-pointer"
+            onClick={() => document.getElementById('submission_modal').showModal()}
           >
             Complete Task
           </button>
         </div>
       </div>
+
+      {/* Submission Modal */}
+      <dialog id="submission_modal" className="modal">
+        <div className="modal-box">
+          <h3 className="font-bold text-lg mb-3">Submit Task Details</h3>
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div>
+              <label className="block text-sm font-medium mb-1">Submission Details</label>
+              <textarea
+                value={submissionDetails}
+                onChange={(e) => setSubmissionDetails(e.target.value)}
+                required
+                rows="4"
+                className="w-full border rounded p-2 focus:outline-none focus:border-[#347f77]"
+              ></textarea>
+            </div>
+
+            <div className="modal-action">
+              <button
+                type="submit"
+                className="bg-[#347f77] text-white px-4 py-2 rounded hover:bg-[#144d48] transition cursor-pointer"
+              >
+                Submit
+              </button>
+              <button
+                type="button"
+                className="btn cursor-pointer"
+                onClick={() => document.getElementById('submission_modal').close()}
+              >
+                Close
+              </button>
+            </div>
+          </form>
+        </div>
+      </dialog>
     </div>
   );
 };
