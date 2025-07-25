@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from "react";
 import useAuth from "../../../../../hooks/auth/useAuth";
 import axios from "axios";
+import Loader from "../../../../../component/Loader";
 
 const BuyerStates = () => {
   const { user } = useAuth()
   const [totalTask, setTotalTask] = useState(0)
   const [pendingWorkers, setPendingWorkers] = useState(0)
   const [totalPayableAmount, setTotalPayableAmount] = useState(0)
-
+  const [loading, setLoading] = useState(true)
   // total tasks stats
   useEffect(() => {
+    setLoading(true)
     const fetchTotalTask = async () => {
       try {
         const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/taskoria-buyer-task-count/${user?.email}`)
@@ -38,11 +40,22 @@ const BuyerStates = () => {
       }
     }
 
-    fetchTotalTask()
-    fetchPendingTask()
-    fetchTotalPayment()
+    const fetchAll = async () => {
+      await Promise.all([
+        fetchTotalTask(),
+        fetchPendingTask(),
+        fetchTotalPayment()
+      ])
+      setLoading(false)
+    }
+
+    fetchAll()
+    
   },[user])
 
+  if (loading) {
+    return <Loader/>
+  }
 
   return (
     <div className="mb-10">
