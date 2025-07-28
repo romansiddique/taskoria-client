@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState } from 'react';
 import Loader from '../../../../component/Loader';
 import toast from 'react-hot-toast';
 
@@ -22,7 +22,6 @@ const DashManageUsers = () => {
   }, [])
 
   // remove user
-  // remove user
     const handleUserRemove = async (id) => {
       try {
         const removeResponse = await axios.delete(`${import.meta.env.VITE_SERVER_URL}/remove-user/${id}`)
@@ -34,7 +33,25 @@ const DashManageUsers = () => {
     console.log('error when remove user', error);
       toast.error('error when remove user')
       }
+  }
+  
+  // change user
+  const handleRoleChange = async(id, newRole) => {
+    console.log(id, newRole);
+    try {
+      const updateRole = await axios.patch(`${import.meta.env.VITE_SERVER_URL}/change-role/${id}`, { role: newRole })
+      if (updateRole.data.modifiedCount > 0) {
+        const updateRole = allUser.map(user => 
+          user._id === id ? {...user, role: newRole} : user
+        )
+        setAllUser(updateRole)
+        toast.success("user update successfully")
+      }
+    } catch (error) {
+      console.log("error updating role", error);
+      toast.error("failed to update error")
     }
+  }
 
   if (loading) {
     return <Loader></Loader>
@@ -51,15 +68,15 @@ const DashManageUsers = () => {
               <th className="py-2 px-4 text-center">Photo</th>
               <th className="py-2 px-4 text-center">Name</th>
               <th className="py-2 px-4 text-center">Email</th>
-              <th className="py-2 px-4 text-center">Role</th>
               <th className="py-2 px-4 text-center">Coin</th>
+              <th className="py-2 px-4 text-center">Role</th>
               <th className="py-2 px-4 text-center">Actions</th>
             </tr>
           </thead>
-          {
+          <tbody>
+              {
               allUser.map(u => (
-                  <tbody key={u?._id}>
-            <tr className="border-b border-[#144d48] hover:bg-gray-100">
+                  <tr key={u._id} className="border-b border-[#144d48] hover:bg-gray-100">
               <td className="py-2 px-4 border border-[#144d48]">
                 <img
                         src={u?.photoURL}
@@ -71,10 +88,14 @@ const DashManageUsers = () => {
                     <td className="py-2 px-4 border border-[#144d48] text-center">{u?.email}</td>
                     <td className="py-2 px-4 border border-[#144d48] text-center">{u?.coin}</td>
               <td className="py-2 px-4 border border-[#144d48] text-center">
-                <select className="border rounded px-2 py-1">
-                  <option>Buyer</option>
-                  <option>Worker</option>
-                  <option>Admin</option>
+                      <select
+                        className="border rounded px-2 py-1"
+                      value={u?.role}
+                      onChange={e => handleRoleChange(u._id, e.target.value)}
+                      >
+                  <option value="buyer">Buyer</option>
+                  <option value="worker">Worker</option>
+                  <option value="admin">Admin</option>
                 </select>
               </td>
               <td className="py-2 px-4 border border-[#144d48] text-center">
@@ -83,9 +104,10 @@ const DashManageUsers = () => {
                 </button>
               </td>
             </tr>
-          </tbody>
         ))
           }
+          </tbody>
+        
         
         </table>
       </div>
