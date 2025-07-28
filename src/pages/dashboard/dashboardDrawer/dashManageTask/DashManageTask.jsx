@@ -102,7 +102,7 @@ const DashManageTask = () => {
                       className="w-12 h-12 rounded-md object-cover mx-auto"
                     />
                   </td>
-                  <td className="py-2 px-4 border border-[#144d48] text-center">{task.title}</td>
+                  <td className="py-2 px-4 border border-[#144d48] text-center">{task.task_title}</td>
                   <td className="py-2 px-4 border border-[#144d48] text-center">{task.buyer_name}</td>
                   <td className="py-2 px-4 border border-[#144d48] text-center">{task.buyer_email}</td>
                   <td className="py-2 px-4 border border-[#144d48] text-center">{task.required_workers}</td>
