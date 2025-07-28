@@ -4,17 +4,20 @@ import { useForm } from "react-hook-form";
 import useAuth from "../../../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
+import Loader from "../../../../component/Loader";
 
 const DashMyTasks = () => {
   const { user } = useAuth();
   const [myTask, setMytasks] = useState(null);
   const [selectedTask, setSelectedTask] = useState(null);
+  const [loading, setLoading] = useState(true)
 
   // react hook form
   const { register, handleSubmit, reset } = useForm();
 
   // fetch my task
   useEffect(() => {
+    setLoading(true)
     const fetchMyTasks = async () => {
       try {
         const myTasksResult = await axios.get(
@@ -23,6 +26,7 @@ const DashMyTasks = () => {
           }`
         );
         setMytasks(myTasksResult.data);
+        setLoading(false)
       } catch (error) {
         console.log("error for fetching buyer task that he/she added", error);
       }
@@ -135,7 +139,11 @@ const DashMyTasks = () => {
       }
     }
   });
-};
+  };
+  
+  if (loading) {
+    return <Loader/>
+  }
 
   return (
     <div className="p-4 rounded-xl bg-[#ecf3f2]">

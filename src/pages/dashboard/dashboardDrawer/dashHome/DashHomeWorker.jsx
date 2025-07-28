@@ -1,9 +1,12 @@
 import React from 'react';
+import WorkerStates from './workerHome/WorkerStates';
+import WorkerApprovedSub from './workerHome/WorkerApprovedSub';
 
 const DashHomeWorker = () => {
   return (
     <div>
-      dash home worker
+      <WorkerStates />
+      <WorkerApprovedSub/>
     </div>
   );
 };
