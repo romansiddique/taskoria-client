@@ -6,7 +6,6 @@ const DashHomeWorker = () => {
   return (
     <div>
       <WorkerStates />
-      <WorkerApprovedSub/>
     </div>
   );
 };

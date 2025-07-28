@@ -21,7 +21,7 @@ const Register = () => {
   const [emailFocus, setEmailFocus] = useState(false);
   const [passwordFocus, setPasswordFocus] = useState(false);
 
-  const saveToCoinInDB = async(email, role)=>{
+  const saveToCoinInDB = async(email, role, name, photoURL)=>{
     //start post coin in database
         let coin = 0;
         if (role === "worker") {
@@ -36,7 +36,9 @@ const Register = () => {
           await axios.post(`${import.meta.env.VITE_SERVER_URL}/coins`, {
             email,
             role,
-            coin
+            coin,
+            name,
+            photoURL
           })
           console.log('data successfully add in database from register.jsx');
         } catch (dbError) {
@@ -65,7 +67,7 @@ const Register = () => {
         }
 
         //start post coin in database
-        saveToCoinInDB(data?.email, data?.role)
+        saveToCoinInDB(data?.email, data?.role, data?.name, data?.photoURL)
         // end post coin in database
         
         toast.success('Registration Success')

@@ -8,7 +8,7 @@ import { TiThMenu } from "react-icons/ti";
 import './dashboardDrawerStyle.css'
 
 const DashboardDrawer = ({ role }) => {
-  console.log('i am fro dashboard drawer', typeof(role));
+  console.log('i am from dashboard drawer', typeof(role), role);
 
   const handleDrawerClose = () => {
     document.getElementById('my-drawer').checked = false
