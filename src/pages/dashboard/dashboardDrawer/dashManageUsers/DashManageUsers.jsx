@@ -1,14 +1,15 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import Loader from '../../../../component/Loader';
+import toast from 'react-hot-toast';
 
 const DashManageUsers = () => {
   const [allUser, setAllUser] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    setLoading(true)
     const fetchAllUser = async () => {
-      setLoading(true)
       try {
         const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/all-users`)
         setAllUser(response.data)
@@ -19,6 +20,21 @@ const DashManageUsers = () => {
     }
     fetchAllUser()
   }, [])
+
+  // remove user
+  // remove user
+    const handleUserRemove = async (id) => {
+      try {
+        const removeResponse = await axios.delete(`${import.meta.env.VITE_SERVER_URL}/remove-user/${id}`)
+        if (removeResponse.data.deletedCount > 0) {
+          const updateUsers = allUser.filter(user => user._id !== id)
+        setAllUser(updateUsers)
+        }
+    } catch (error){
+    console.log('error when remove user', error);
+      toast.error('error when remove user')
+      }
+    }
 
   if (loading) {
     return <Loader></Loader>
@@ -62,7 +78,7 @@ const DashManageUsers = () => {
                 </select>
               </td>
               <td className="py-2 px-4 border border-[#144d48] text-center">
-                <button className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 cursor-pointer">
+                <button onClick={()=>handleUserRemove(u._id)} className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 cursor-pointer">
                   Remove
                 </button>
               </td>
