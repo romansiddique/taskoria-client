@@ -10,11 +10,11 @@ const Home = () => {
   return (
     <div className='bg-[#f4fbfa] px-2'>
       <Banner />
+      <HowItsWork />
+      <FeatureHighlights />
       <BestWorkers />
       <Testimonial />
-      <FeatureHighlights />
       <FAQ />
-      <HowItsWork/>
     </div>
   );
 };
