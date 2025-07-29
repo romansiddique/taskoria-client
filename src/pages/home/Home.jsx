@@ -4,6 +4,7 @@ import BestWorkers from './components/bestWorkers/BestWorkers';
 import Testimonial from './components/testimonial/Testimonial';
 import FeatureHighlights from './components/featureHighlights/FeatureHighlights';
 import FAQ from './components/faq/FAQ';
+import HowItsWork from './components/howItsWork/HowItsWork';
 
 const Home = () => {
   return (
@@ -12,7 +13,8 @@ const Home = () => {
       <BestWorkers />
       <Testimonial />
       <FeatureHighlights />
-      <FAQ/>
+      <FAQ />
+      <HowItsWork/>
     </div>
   );
 };
