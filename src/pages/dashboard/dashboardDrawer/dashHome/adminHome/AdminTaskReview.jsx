@@ -28,7 +28,7 @@ const AdminTaskReview = () => {
     console.log(withdraw);
     try {
       const response = await axios.patch(`${import.meta.env.VITE_SERVER_URL}/update-withdrawals-request/${withdraw._id}`)
-      if (response.data.modifiedCount > 0) {
+      if (response.data.UpdateResult.modifiedCount > 0) {
         const updateStatusFilter = withdrawals.filter(w => w._id !== withdraw._id)
         setWithdrawals(updateStatusFilter)
       toast.success('Approved withdrawals request')
