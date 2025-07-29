@@ -1,5 +1,5 @@
 import axios from "axios";
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
@@ -16,40 +16,63 @@ import useCoins from "../../../../contex/useCoinContex";
 import useAuth from "../../../../hooks/auth/useAuth";
 
 const DashAddNewTasks = () => {
-  const {user} = useAuth()
+  const { user } = useAuth();
   const { coins, setCoins } = useCoins();
-  const updateCoin = useUpdateCoins()
+  const updateCoin = useUpdateCoins();
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm();
-  
+
+  const [uploading, setUploading] = useState(false);
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    setUploading(true);
+    try {
+      const response = await axios.post(
+        `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_API_KEY}`,
+        formData
+      );
+      const imageUrl = response.data.data.url;
+      setValue("task_image_url", imageUrl);
+      toast.success("Image uploaded successfully");
+    } catch (error) {
+      console.error("Image upload failed:", error);
+      toast.error("Image upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const onSubmit = async (data) => {
     console.log("Form Data:", data);
     try {
       const totalPayable = data.required_workers * data.payable_amount;
       data.total_payable = totalPayable;
-      data.buyer_email = user?.email
-      data.buyer_name = user?.displayName
-      // coins update start?
+      data.buyer_email = user?.email;
+      data.buyer_name = user?.displayName;
+
       if (totalPayable > coins) {
         return toast.error("Not available coin. Purchase coin");
       } else {
-        const updateCoinValue = coins - totalPayable
-        const updateCoinResult = await updateCoin(updateCoinValue) 
+        const updateCoinValue = coins - totalPayable;
+        const updateCoinResult = await updateCoin(updateCoinValue);
         if (updateCoinResult.modifiedCount > 0) {
-          setCoins(updateCoinValue)
+          setCoins(updateCoinValue);
           console.log("coin updated successfully in DB");
-          // toast.success('coins updated successfully')
         } else {
           console.log("coin updated failed");
-          // toast.error("coin updated failed")
         }
-        // coins update end
 
         const response = await axios.post(
           `${import.meta.env.VITE_SERVER_URL}/taskoria-add-task`,
@@ -57,7 +80,7 @@ const DashAddNewTasks = () => {
         );
         if (response.data.insertedId) {
           toast.success("Task added successfully");
-          reset()
+          reset();
         } else {
           toast.error("Failed to add task");
         }
@@ -181,18 +204,25 @@ const DashAddNewTasks = () => {
           )}
         </div>
 
-        {/* Task Image URL */}
+        {/* Task Image Upload */}
         <div className="flex flex-col">
           <label className="font-semibold mb-2 text-[#144d48] text-sm md:text-lg flex items-center gap-2">
-            <AiOutlineFileImage /> Task Image URL
+            <AiOutlineFileImage /> Task Image Upload
           </label>
           <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            className="p-3 rounded-md border border-gray-300 focus:border-[#347f77] focus:ring-1 focus:ring-[#347f77] text-sm outline-none transition-all duration-300"
+          />
+          {uploading && (
+            <span className="text-blue-500 text-xs mt-1">Uploading...</span>
+          )}
+          <input
+            type="hidden"
             {...register("task_image_url", {
               required: "Task image URL is required",
             })}
-            type="text"
-            placeholder="e.g. https://imagebb.com/your-task-image"
-            className="p-3 rounded-md border border-gray-300 focus:border-[#347f77] focus:ring-1 focus:ring-[#347f77] text-sm outline-none transition-all duration-300"
           />
           {errors.task_image_url && (
             <span className="text-red-500 text-xs mt-1">
