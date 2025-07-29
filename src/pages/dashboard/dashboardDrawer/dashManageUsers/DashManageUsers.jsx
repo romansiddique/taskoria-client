@@ -4,6 +4,10 @@ import Loader from '../../../../component/Loader';
 import toast from 'react-hot-toast';
 
 const DashManageUsers = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | Manage User";
+        }, []);
   const [allUser, setAllUser] = useState(null)
   const [loading, setLoading] = useState(true)
 

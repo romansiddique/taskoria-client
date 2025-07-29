@@ -4,6 +4,10 @@ import axios from 'axios';
 import Loader from '../../../../component/Loader';
 
 const DashPaymentHistory = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | Payment History";
+        }, []);
   const { user } = useAuth()
   const [paymentHistory, setPaymentHistory] = useState([])
   const [loading, setLoading] = useState(true)

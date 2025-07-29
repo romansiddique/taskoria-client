@@ -1,10 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { Link, useNavigate } from "react-router";
 import useAuth from "../../hooks/auth/useAuth";
 import toast from "react-hot-toast";
 
 const Login = () => {
+  // title
+        useEffect(() => {
+          document.title = "Taskoria Login";
+        }, []);
   const { logIn, googleSignIn } = useAuth(); // using logIn
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate()

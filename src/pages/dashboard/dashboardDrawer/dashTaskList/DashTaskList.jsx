@@ -6,6 +6,10 @@ import { Link } from "react-router";
 import Loader from "../../../../component/Loader";
 
 const DashTaskList = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | All Task";
+        }, []);
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);

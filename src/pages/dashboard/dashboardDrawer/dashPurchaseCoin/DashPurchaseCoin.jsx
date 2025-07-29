@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { FaCoins } from "react-icons/fa";
 import useAuth from "../../../../hooks/auth/useAuth";
 import axios from "axios";
@@ -6,6 +6,10 @@ import Swal from "sweetalert2";
 import useCoins from "../../../../contex/useCoinContex";
 
 const DashPurchaseCoin = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | Purchase Coin";
+        }, []);
   const { user } = useAuth();
   const {setCoins} = useCoins()
   const packages = [

@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
@@ -16,6 +16,12 @@ import useCoins from "../../../../contex/useCoinContex";
 import useAuth from "../../../../hooks/auth/useAuth";
 
 const DashAddNewTasks = () => {
+
+  // title
+  useEffect(() => {
+    document.title = "Dashboard | Add new Task";
+  }, []);
+
   const { user } = useAuth();
   const { coins, setCoins } = useCoins();
   const updateCoin = useUpdateCoins();

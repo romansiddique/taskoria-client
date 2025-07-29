@@ -6,6 +6,10 @@ import Loader from '../../../../component/Loader';
 import useAuth from '../../../../hooks/auth/useAuth';
 
 const TaskDetails = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | Task Details";
+        }, []);
   const { id } = useParams();
   const {user}= useAuth()
   const [task, setTask] = useState(null);

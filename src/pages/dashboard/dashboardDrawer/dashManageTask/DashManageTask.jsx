@@ -5,6 +5,10 @@ import Swal from 'sweetalert2';
 
 
 const DashManageTask = () => {
+  // title
+      useEffect(() => {
+        document.title = "Dashboard | Manage Task";
+      }, []);
   const [allTask, setAllTask] = useState([])
   const [loading, setLoading] = useState(true)
 

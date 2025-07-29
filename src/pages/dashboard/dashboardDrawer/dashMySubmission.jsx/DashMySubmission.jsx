@@ -4,6 +4,10 @@ import axios from "axios";
 import Loader from "../../../../component/Loader";
 
 const DashMySubmission = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | My Submission";
+        }, []);
   const { user } = useAuth();
   const [mySubmission, setMySubmission] = useState(null);
   const [loading, setLoading] = useState(true);

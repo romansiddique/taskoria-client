@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import useAuth from "../../../../hooks/auth/useAuth";
 import useCoins from "../../../../contex/useCoinContex";
@@ -6,6 +6,10 @@ import toast from "react-hot-toast";
 import axios from "axios";
 
 const DashWithdrawals = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | Withdrawals";
+        }, []);
   const { user } = useAuth();
   const { coins} = useCoins();
   const {

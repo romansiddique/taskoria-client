@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { Link, useNavigate } from "react-router";
@@ -7,6 +7,10 @@ import toast from "react-hot-toast";
 import axios from "axios";
 
 const Register = () => {
+  // title
+          useEffect(() => {
+            document.title = "Taskoria Register";
+          }, []);
   const {createUser, updateUser, setUser} = useAuth()
   const navigate = useNavigate()
 

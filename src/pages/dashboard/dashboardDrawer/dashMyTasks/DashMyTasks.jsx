@@ -7,6 +7,10 @@ import Swal from "sweetalert2";
 import Loader from "../../../../component/Loader";
 
 const DashMyTasks = () => {
+  // title
+        useEffect(() => {
+          document.title = "Dashboard | My Task";
+        }, []);
   const { user } = useAuth();
   const [myTask, setMytasks] = useState(null);
   const [selectedTask, setSelectedTask] = useState(null);
