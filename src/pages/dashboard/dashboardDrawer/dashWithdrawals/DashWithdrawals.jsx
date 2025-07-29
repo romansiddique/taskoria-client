@@ -28,7 +28,8 @@ const DashWithdrawals = () => {
       payment_system: data.payment_system,
       account_number: data.account_number,
       status: 'pending',
-      request_date: new Date(),
+      request_date: new Date().toLocaleDateString(),
+      request_time: new Date().toLocaleTimeString()
     };
 
     const response = await axios.post(`${import.meta.env.VITE_SERVER_URL}/withdraw-amount`, withdrawalData);
