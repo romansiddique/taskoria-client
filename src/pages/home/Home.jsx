@@ -1,14 +1,16 @@
 import React from 'react';
 import Banner from './components/banner/Banner';
 import BestWorkers from './components/bestWorkers/BestWorkers';
-import Testimonial from './components/banner/testimonial/Testimonial';
+import Testimonial from './components/testimonial/Testimonial';
+import FeatureHighlights from './components/featureHighlights/FeatureHighlights';
 
 const Home = () => {
   return (
     <div className='bg-[#f4fbfa] px-2'>
       <Banner />
       <BestWorkers />
-      <Testimonial/>
+      <Testimonial />
+      <FeatureHighlights/>
     </div>
   );
 };
