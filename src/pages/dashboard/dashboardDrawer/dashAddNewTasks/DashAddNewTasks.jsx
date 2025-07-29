@@ -213,7 +213,7 @@ const DashAddNewTasks = () => {
             type="file"
             accept="image/*"
             onChange={handleImageUpload}
-            className="p-3 rounded-md border border-gray-300 focus:border-[#347f77] focus:ring-1 focus:ring-[#347f77] text-sm outline-none transition-all duration-300"
+            className="cursor-pointer p-3 rounded-md border border-gray-300 focus:border-[#347f77] focus:ring-1 focus:ring-[#347f77] text-sm outline-none transition-all duration-300"
           />
           {uploading && (
             <span className="text-blue-500 text-xs mt-1">Uploading...</span>
