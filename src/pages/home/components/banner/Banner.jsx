@@ -6,7 +6,7 @@ import banner3 from '../../../../assets/post.json';
 
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import Lottie from 'lottie-react';
-import PrimaryButton from '../../../../component/PrimaryButton';
+// import PrimaryButton from '../../../../component/PrimaryButton';
 
 const Banner = () => {
   return (
@@ -25,7 +25,7 @@ const Banner = () => {
           <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Complete Tasks <br /> <span className='text-[#347f77]'>Earn Instantly</span></h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Join thousands of micro-task workers and start earning today with simple tasks that fit your schedule.</p>
-            <PrimaryButton className="rounded-full bg-[#144d48]">Explore Tasks</PrimaryButton>
+            {/* <PrimaryButton className="rounded-full bg-[#144d48]">Explore Tasks</PrimaryButton> */}
           </div>
           <div className="flex-1 flex justify-center">
             <Lottie
@@ -41,7 +41,7 @@ const Banner = () => {
           <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Get Tasks Done <br /> <span className='text-[#347f77]'>Quickly?</span> </h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Post your micro-tasks and get them completed efficiently by skilled workers worldwide.</p>
-            <PrimaryButton className="rounded-full">Post a Task</PrimaryButton>
+            {/* <PrimaryButton className="rounded-full">Post a Task</PrimaryButton> */}
           </div>
           <div className="flex-1 flex justify-center">
             <Lottie
@@ -57,7 +57,7 @@ const Banner = () => {
           <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold">Monetize Your <br /> <span className='text-[#347f77]'>Free Time</span> </h1>
             <p className="text-sm md:text-base lg:text-lg max-w-md">Earn rewards by completing simple online tasks anytime, anywhere.</p>
-            <PrimaryButton className="rounded-full">Earn Rewards</PrimaryButton>
+            {/* <PrimaryButton className="rounded-full">Earn Rewards</PrimaryButton> */}
           </div>
           <div className="flex-1 flex justify-center">
             <Lottie
