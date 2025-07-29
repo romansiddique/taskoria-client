@@ -4,24 +4,36 @@ import DashboardDrawer from "../pages/dashboard/dashboardDrawer/DashboardDrawer"
 import Footer from "../pages/home/components/footer/Footer";
 import { Outlet } from "react-router";
 import useCoins from "../contex/useCoinContex";
+import Loader from "../component/Loader";
 
 const DashboardLayout = () => {
-    const {coins, role} = useCoins()
+  const { coins, role } = useCoins();
+
   return (
-    <div className="min-h-screen">
-      <Suspense fallback={<h1>i am loading</h1>}>
-        <DashboardNavbar coins={coins} role={role}></DashboardNavbar>
+    <div className="min-h-screen flex flex-col">
+      {/* Navbar */}
+      <Suspense fallback={<h1>Loading Navbar...</h1>}>
+        <DashboardNavbar coins={coins} role={role} />
       </Suspense>
+
+      {/* Drawer + Main content */}
       <div className="md:flex flex-1 overflow-hidden">
-        <Suspense fallback={<h1>i am loading</h1>}>
-            <DashboardDrawer role={ role} />
+        {/* Sidebar */}
+        <Suspense fallback={<h1>Loading Sidebar...</h1>}>
+          {role ? (
+            <DashboardDrawer role={role} />
+          ) : (
+            <Loader/>
+          )}
         </Suspense>
-        {/* Main content */}
-        <div className="flex-1 p-4 overflow-y-auto rounded-lg bg-[#ecf3f2]  h-[calc(100vh - 64px)]  md:mr-2">
-          <Outlet></Outlet>
+
+        {/* Main Content */}
+        <div className="flex-1 p-4 overflow-y-auto rounded-lg bg-[#ecf3f2] h-[calc(100vh - 64px)] md:mr-2">
+          <Outlet />
         </div>
       </div>
 
+      {/* Footer */}
       <Footer />
     </div>
   );

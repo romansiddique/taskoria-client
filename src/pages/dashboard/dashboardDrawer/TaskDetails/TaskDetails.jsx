@@ -48,7 +48,7 @@ const TaskDetails = () => {
     current_date: new Date().toLocaleDateString(),
     status: "pending",
     };
-    console.log(submissionData);
+    // console.log(submissionData);
 
     try {
     await axios.post(`${import.meta.env.VITE_SERVER_URL}/submit-work`, submissionData);

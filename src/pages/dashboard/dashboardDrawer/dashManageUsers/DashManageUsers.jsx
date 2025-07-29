@@ -41,7 +41,7 @@ const DashManageUsers = () => {
   
   // change user
   const handleRoleChange = async(id, newRole) => {
-    console.log(id, newRole);
+    // console.log(id, newRole);
     try {
       const updateRole = await axios.patch(`${import.meta.env.VITE_SERVER_URL}/change-role/${id}`, { role: newRole })
       if (updateRole.data.modifiedCount > 0) {

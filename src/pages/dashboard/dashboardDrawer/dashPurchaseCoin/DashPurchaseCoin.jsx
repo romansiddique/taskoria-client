@@ -50,7 +50,7 @@ const handlePurchaseCoin = (pkg) => {
               // ✅ Now actually call and handle postPaymentHistory
             const postPaymentHistory = async () => {
               try {
-                const res = await axios.post(
+                await axios.post(
                   `${import.meta.env.VITE_SERVER_URL}/payment-history`,
                   {
                     email: user.email,
@@ -60,7 +60,7 @@ const handlePurchaseCoin = (pkg) => {
                     time: new Date().toLocaleTimeString(),
                   }
                 );
-                console.log("Payment history saved:", res.data);
+                // console.log("Payment history saved:", res.data);
               } catch (error) {
                 console.error("Error saving payment history:", error);
               }

@@ -25,7 +25,7 @@ const AdminTaskReview = () => {
 
   // accept withdraw request
   const handleAcceptRequest = async(withdraw) => {
-    console.log(withdraw);
+    // console.log(withdraw);
     try {
       const response = await axios.patch(`${import.meta.env.VITE_SERVER_URL}/update-withdrawals-request/${withdraw._id}`)
       if (response.data.UpdateResult.modifiedCount > 0) {

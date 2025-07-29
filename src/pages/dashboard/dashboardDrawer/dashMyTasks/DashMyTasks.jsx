@@ -38,9 +38,9 @@ const DashMyTasks = () => {
     fetchMyTasks();
   }, [user]);
 
-  useEffect(() => {
-    console.log("My tasks", myTask);
-  }, [myTask]);
+  // useEffect(() => {
+  //   console.log("My tasks", myTask);
+  // }, [myTask]);
 
   // handle update
   const handleUpdateClick = (task) => {
@@ -58,7 +58,7 @@ const DashMyTasks = () => {
   
 
   const onSubmit = async (data) => {
-    console.log("Updated task data:", data);
+    // console.log("Updated task data:", data);
     const updatedData = {
       task_title: data.title,
       task_detail: data.detail,
@@ -72,7 +72,7 @@ const DashMyTasks = () => {
         }`,
         updatedData
       );
-      console.log("i am updated data", response.data);
+      // console.log("i am updated data", response.data);
       if (response.data.modifiedCount > 0) {
         // update local myTask state
         setMytasks((prevTasks) =>
@@ -118,7 +118,7 @@ const DashMyTasks = () => {
     if (result.isConfirmed) {
       try {
         const response = await axios.delete(`${import.meta.env.VITE_SERVER_URL}/taskoria-buyer-delete-task/${task._id}`);
-        console.log("Delete response", response.data);
+        // console.log("Delete response", response.data);
 
         if (response.data.deletedCount > 0) {
           // Update myTask state using filter

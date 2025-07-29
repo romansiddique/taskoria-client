@@ -61,7 +61,7 @@ const DashAddNewTasks = () => {
   };
 
   const onSubmit = async (data) => {
-    console.log("Form Data:", data);
+    // console.log("Form Data:", data);
     try {
       const totalPayable = data.required_workers * data.payable_amount;
       data.total_payable = totalPayable;
@@ -75,7 +75,7 @@ const DashAddNewTasks = () => {
         const updateCoinResult = await updateCoin(updateCoinValue);
         if (updateCoinResult.modifiedCount > 0) {
           setCoins(updateCoinValue);
-          console.log("coin updated successfully in DB");
+          // console.log("coin updated successfully in DB");
         } else {
           console.log("coin updated failed");
         }

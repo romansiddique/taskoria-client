@@ -52,11 +52,11 @@ const Register = () => {
   }
 
   const onSubmit = async(data) => {
-    console.log(data);
+    // console.log(data);
     try {
       const result = await createUser(data.email, data.password)
       if (result.user) {
-        console.log('user created successfully', result);
+        // console.log('user created successfully', result);
 
         // update user
         try {
