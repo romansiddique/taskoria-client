@@ -77,7 +77,10 @@ const Register = () => {
         toast.success('Registration Success')
         reset()
 
-        navigate('/dashboard')
+        setTimeout(() => {
+          navigate('/dashboard')
+        }, 2500)
+        
       }
     } catch (error) {
       toast.error('Registration Failed', error.message)

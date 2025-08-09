@@ -14,9 +14,11 @@ const CoinsProvider = ({ children }) => {
     const fetchCoins = async () => {
       if (user?.email) {
         try {
+          setTimeout(async () => {
           const res = await axios.get(`${import.meta.env.VITE_SERVER_URL}/coins/user/${user.email}`);
-          setCoins(res.data.coin);
-          setRole(res.data.role);
+          setCoins(res.data?.coin || 0);
+          setRole(res.data?.role || "");
+        }, 2000); 
         } catch (error) {
           console.log("Failed to fetch user coins", error);
         }

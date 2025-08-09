@@ -16,7 +16,7 @@ const DashManageTask = () => {
     const fetchAllTask = async ()=>{
       try {
         const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/taskoria-add-task`)
-        setAllTask(response.data)
+        setAllTask(response.data.tasks)
         setLoading(false)
       } catch (error) {
         console.log('error when fetch all taskoria task', error);

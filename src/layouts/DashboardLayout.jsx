@@ -8,7 +8,7 @@ import Loader from "../component/Loader";
 
 const DashboardLayout = () => {
   const { coins, role } = useCoins();
-
+  console.log('role from dashboard layout', role)
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navbar */}
